@@ -39,7 +39,7 @@ namespace Kotvis.Examples.Edge.PubSubSimulator.Jobs
 
             request.AddJsonBody(subscriptionHeartbeat);
 
-            await _client.ExecutePostAsync(request, _cancellationToken);
+            await _client.ExecutePostAsync(request);
         }
     }
 }
