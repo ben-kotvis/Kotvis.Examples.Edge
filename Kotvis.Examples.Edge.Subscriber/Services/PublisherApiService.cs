@@ -22,7 +22,7 @@ namespace Kotvis.Examples.Edge.Subscriber.Services
 
         public async Task CancelSubscription(Publisher publisher, CancellationToken cancellationToken)
         {
-            var request = new RestRequest(new Uri($"http://{publisher.Host}:{publisher.Port}/api/cancelsubscriptions"), Method.POST);
+            var request = new RestRequest($"http://{publisher.Host}:{publisher.Port}/api/cancelsubscriptions", Method.Post);
             var requestObject = new
             {
                 SubscriptionId = publisher.SubscriptionId
@@ -40,7 +40,7 @@ namespace Kotvis.Examples.Edge.Subscriber.Services
 
         public async Task<string> Subscribe(Publisher publisher, CancellationToken cancellationToken)
         {
-            var request = new RestRequest(new Uri($"http://{publisher.Host}:{publisher.Port}/api/subscribes"), Method.POST);
+            var request = new RestRequest($"http://{publisher.Host}:{publisher.Port}/api/subscribes", Method.Post);
             var requestObject = new
             {
                 SubscriberAddress = _subscriberHost,
